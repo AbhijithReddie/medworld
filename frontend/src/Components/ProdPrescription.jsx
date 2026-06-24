@@ -2,7 +2,7 @@ import React, { useState,useEffect } from 'react';
 import { Container, Row, Col, Card, Button,Image } from 'react-bootstrap'; // Assuming you are using Bootstrap for other parts
 import {useNavigate} from 'react-router-dom';
 import { toast } from 'react-toastify';
-import axios from 'axios';
+import axios from '../api';
 const ProdPrescription = () => {
     const navigate=useNavigate();
     const [prod,setProd]=useState(null);
@@ -16,7 +16,8 @@ const ProdPrescription = () => {
             const role = localStorage.getItem("role");
             const userId=localStorage.getItem("userId");
             const pid=localStorage.getItem("pid");
-            const response=await axios.post(`http://localhost:5632/home/getProd/${pid}`,
+            const response=await axios.post(`/home/getProd/${pid}`,
+                    {},
                     {
                         headers:{
                             Authorization: `Bearer ${token}`,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Button, Col, Row, Card, Dropdown } from 'react-bootstrap';
-import axios from 'axios';
+import axios from '../api';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -29,7 +29,7 @@ const AddProduct = () => {
         };
 
         try {
-            const response = await axios.post('http://localhost:5632/admin/addProduct', newProduct, {
+            const response = await axios.post('/admin/addProduct', newProduct, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                     Role: `${localStorage.getItem('role')}`

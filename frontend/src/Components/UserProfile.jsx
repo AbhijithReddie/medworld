@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Form, Button, Image, Row, Col, Container } from 'react-bootstrap';
 import { FaUser, FaTrash } from 'react-icons/fa';
 import './UserProfile.css';
-import axios from 'axios';
+import axios from '../api';
 
 const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -29,7 +29,11 @@ const UserProfile = () => {
   // Function to fetch profile data
   const fetchProfileData = async () => {
     const userId=localStorage.getItem("userId");
-    await axios.post('http://localhost:5632/profile/',{userId:userId})
+    await axios.post('/profile/',{userId:userId},{
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    })
       .then(response => setProfileData(response.data))
       .catch(error => console.error(error));
   };
@@ -98,17 +102,12 @@ const UserProfile = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log(profileData);
-    /*const url = isEditing ? 'http://localhost:5632/profile/add' : 'http://localhost:5632/profile/edit';
-    const method = isEditing ? 'post' : 'put';
-
-    await axios({
-      method: method,
-      url: url,
-      body: profileData,
-      
-    })*/
     const userId=localStorage.getItem("userId");
-    await axios.post('http://localhost:5632/profile/add',{profileData,userId:userId})
+    await axios.post('/profile/add',{profileData,userId:userId},{
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    })
       .then(response => {
         setIsEditing(false);
         // Update profile data with response
@@ -145,7 +144,7 @@ const UserProfile = () => {
             )}
           </div>
           {error && <p className="text-danger">{error}</p>}
-          <h4>{profileData.username}</h4>
+          <h4>{localStorage.getItem("username")}</h4>
           {!isEditing && <Button variant="primary" onClick={handleEditClick}>Edit Profile</Button>}
         </Col>
         <Col md={8}>
@@ -309,56 +308,59 @@ const UserProfile = () => {
                         label="Allergies"
                         id="allergies"
                         checked={profileData.specificConditions.includes('allergies')}
-                          />
-                          </Col>
-                          <Col sm="6">
-                            <Form.Check
-                              type="checkbox"
-                              label="Diabetes"
-                              id="diabetes"
-                              checked={profileData.specificConditions.includes('diabetes')}
-                              onChange={handleCheckboxChange}
-                              disabled={!isEditing}
-                              className="checkbox-label"
-                            />
-                          </Col>
-                          <Col sm="6">
-                            <Form.Check
-                              type="checkbox"
-                              label="Depression"
-                              id="depression"
-                              checked={profileData.specificConditions.includes('depression')}
-                              onChange={handleCheckboxChange}
-                              disabled={!isEditing}
-                              className="checkbox-label"
-                            />
-                          </Col>
-                          <Col sm="6">
-                            <Form.Check
-                              type="checkbox"
-                              label="Anxiety disorders"
-                              id="anxietyDisorders"
-                              checked={profileData.specificConditions.includes('anxietyDisorders')}
-                              onChange={handleCheckboxChange}
-                              disabled={!isEditing}
-                              className="checkbox-label"
-                            />
-                          </Col>
-                          <Col sm="12">
-                            <Form.Check
-                              type="checkbox"
-                              label="Others"
-                              id="others"
-                              checked={profileData.specificConditions.includes('others')}
-                              onChange={handleOtherConditionChange}
-                              disabled={!isEditing}
-                              className="checkbox-label"
-                            />
-                          </Col>
-                        </Row>
-                      </Col>
-                    </Form.Group>
-                  )}
+                        onChange={handleCheckboxChange}
+                        disabled={!isEditing}
+                        className="checkbox-label"
+                      />
+                    </Col>
+                    <Col sm="6">
+                      <Form.Check
+                        type="checkbox"
+                        label="Diabetes"
+                        id="diabetes"
+                        checked={profileData.specificConditions.includes('diabetes')}
+                        onChange={handleCheckboxChange}
+                        disabled={!isEditing}
+                        className="checkbox-label"
+                      />
+                    </Col>
+                    <Col sm="6">
+                      <Form.Check
+                        type="checkbox"
+                        label="Depression"
+                        id="depression"
+                        checked={profileData.specificConditions.includes('depression')}
+                        onChange={handleCheckboxChange}
+                        disabled={!isEditing}
+                        className="checkbox-label"
+                      />
+                    </Col>
+                    <Col sm="6">
+                      <Form.Check
+                        type="checkbox"
+                        label="Anxiety disorders"
+                        id="anxietyDisorders"
+                        checked={profileData.specificConditions.includes('anxietyDisorders')}
+                        onChange={handleCheckboxChange}
+                        disabled={!isEditing}
+                        className="checkbox-label"
+                      />
+                    </Col>
+                    <Col sm="12">
+                      <Form.Check
+                        type="checkbox"
+                        label="Others"
+                        id="others"
+                        checked={profileData.specificConditions.includes('others')}
+                        onChange={handleOtherConditionChange}
+                        disabled={!isEditing}
+                        className="checkbox-label"
+                      />
+                    </Col>
+                  </Row>
+                </Col>
+              </Form.Group>
+            )}
       
                   {showOtherConditionField && (
                     <Form.Group as={Row} controlId="formOtherCondition">

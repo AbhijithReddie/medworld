@@ -2,7 +2,7 @@ import React, { useState,useEffect } from 'react';
 import { Container, Row, Col, Card, Button,Image } from 'react-bootstrap'; // Assuming you are using Bootstrap for other parts
 import {useNavigate} from 'react-router-dom';
 import { toast } from 'react-toastify';
-import axios from 'axios';
+import axios from '../api';
 const PrescriptionUpload = () => {
     const navigate=useNavigate();
     const [cartItems,setCartItems]=useState([]);
@@ -15,7 +15,7 @@ const PrescriptionUpload = () => {
             const token=localStorage.getItem("token");
             const role = localStorage.getItem("role");
             const userId=localStorage.getItem("userId");
-            const response=await axios.post(`http://localhost:5632/cart/`,{userId:userId},
+            const response=await axios.post(`/cart/`,{userId:userId},
                     {
                         headers:{
                             Authorization: `Bearer ${token}`,

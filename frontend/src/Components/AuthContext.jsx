@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import axios from '../api';
 import { useNavigate } from 'react-router-dom';
 
 const AuthContext = createContext();
@@ -17,7 +17,7 @@ export const AuthProvider = ({ children, onRoleChange }) => {
 
     const loginAction = async (data) => {
         try {
-            const response = await axios.post("http://localhost:5632/login", { email: data.email, password: data.password, username: data.username });
+            const response = await axios.post("/login", { email: data.email, password: data.password, username: data.username });
             if (response.data) {
                 setToken(response.data.token);
                 setRole(response.data.role);

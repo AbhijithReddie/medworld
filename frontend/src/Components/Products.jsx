@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Form, FormControl, Button, Col, Row, Card, ListGroup, Pagination, Placeholder, Dropdown } from 'react-bootstrap';
-import axios from 'axios';
+import axios from '../api';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
@@ -21,7 +21,7 @@ const Products = () => {
     try {
       const token = localStorage.getItem('token');
       const role = localStorage.getItem('role');
-      const response = await axios.post('http://localhost:5632/home', {}, {
+      const response = await axios.post('/home', {}, {
         headers: {
           Authorization: `Bearer ${token}`,
           Role: role,
@@ -65,7 +65,7 @@ const Products = () => {
 
     try {
       const response = await axios.post(
-        `http://localhost:5632/cart/addtocart/${product._id}`,
+        `/cart/addtocart/${product._id}`,
         {
           userId,
           quantity: 1
@@ -147,7 +147,7 @@ const Products = () => {
 
   const filteredProducts = prods.filter((product) =>
     product.productName.toLowerCase().includes(searchQuery.toLowerCase()) &&
-    (colorFilter === '' || product.category.toLowerCase() === colorFilter.toLowerCase()) &&
+    (colorFilter === '' || (product.category || '').toLowerCase() === colorFilter.toLowerCase()) &&
     filterByPriceRange(product)
   );
 

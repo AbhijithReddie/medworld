@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TextField, Button, Container, Box, Typography, Alert } from '@mui/material';
-import axios from 'axios';
+import axios from '../api';
 import { useNavigate } from 'react-router-dom';
 
 const ForgotPassword = ({ onOtpSent = () => {} }) => {
@@ -16,7 +16,7 @@ const ForgotPassword = ({ onOtpSent = () => {} }) => {
         setError('Please enter your email');
         return;
       }
-      const response = await axios.post('http://localhost:5632/login/reset', { email:email });
+      const response = await axios.post('/login/reset', { email:email });
       setMessage('If an account with that email exists, a password reset link has been sent.');
       setError('');
       onOtpSent(email);

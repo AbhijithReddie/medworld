@@ -1,4 +1,4 @@
-import  axios  from 'axios';
+import axios from '../api';
 import React, { useState } from 'react';
 import {
   Button,
@@ -20,7 +20,7 @@ export function Payment() {
       const userId=localStorage.getItem("userId");
       const token=localStorage.getItem("token");
       const role=localStorage.getItem("role");
-      const res=await axios.post(`http://localhost:5632/orders/saveOrder/${userId}`,
+      const res=await axios.post(`/orders/saveOrder/${userId}`,
           {address:address,modeOfPayment:paymentMethod},
           {
             headers:{

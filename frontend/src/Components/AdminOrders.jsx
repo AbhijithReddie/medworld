@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios from '../api';
 import { Container, Row, Col, Card } from 'react-bootstrap';
 
 const AdminOrders = () => {
@@ -11,7 +11,11 @@ const AdminOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.post('http://localhost:5632/admin/getOrders');
+      const response = await axios.post('/admin/getOrders', {}, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
       setUsersOrders(response.data);
     } catch (error) {
       console.error('Error fetching users orders:', error);

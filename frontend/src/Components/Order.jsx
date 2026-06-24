@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import axios from '../api';
 import {Row, Col, Image } from 'react-bootstrap';
 
 const Order = () => {
@@ -14,7 +14,7 @@ const Order = () => {
             const token = localStorage.getItem("token");
             const role = localStorage.getItem("role");
             const userId = localStorage.getItem("userId");
-            const response = await axios.post(`http://localhost:5632/orders/${userId}`, null, {
+            const response = await axios.post(`/orders/${userId}`, null, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role

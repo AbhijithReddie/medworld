@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './LoginSignup.css';
-import axios from 'axios';
+import axios from '../../api';
 import { useNavigate, Link } from 'react-router-dom';
 import user_icon from '../Assets/person.png';
 import password_icon from '../Assets/password.png';
@@ -28,7 +28,7 @@ const Signup = () => {
   const signupHandler = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5632/signup', formData);
+      const response = await axios.post('/signup', formData);
       if (response.data.Valid) {
         localStorage.setItem('token', response.data.token); 
         localStorage.setItem('role', response.data.role); 

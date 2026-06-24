@@ -1,7 +1,7 @@
 // About.jsx
 import React, { useState } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import axios from 'axios';
+import axios from '../api';
 import logo from './Assets/about.png';
 
 const About = () => {
@@ -19,7 +19,7 @@ const About = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5632/feedback/add', formData);
+            await axios.post('/feedback/add', formData);
             alert('Feedback submitted successfully.');
             setFormData({ name: '', email: '', subject: '', message: '' });
         } catch (error) {

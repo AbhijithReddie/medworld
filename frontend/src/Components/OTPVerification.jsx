@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TextField, Button, Container, Box, Typography, Alert } from '@mui/material';
-import axios from 'axios';
+import axios from '../api';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const OtpVerification = () => {
@@ -14,7 +14,7 @@ const OtpVerification = () => {
     try {
       const email=location.state?.email;
       console.log('Email received is ',email);
-      const response = await axios.post('http://localhost:5632/login/verifyOTP', { email:email, otp });
+      const response = await axios.post('/login/verifyOTP', { email:email, otp });
       if(response.data.message==='OTP has expired') {
         alert('Sorry Your OTP has Expired, Please try again..');  
         navigate('/forgotpass');

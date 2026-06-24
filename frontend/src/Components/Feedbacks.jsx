@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Modal, Button, Nav } from 'react-bootstrap';
-import axios from 'axios';
+import axios from '../api';
 
 const Feedbacks = () => {
     const [feedbacks, setFeedbacks] = useState({ unacknowledged: [], acknowledged: [] });
@@ -11,7 +11,11 @@ const Feedbacks = () => {
     useEffect(() => {
         const fetchFeedbacks = async () => {
             try {
-                const response = await axios.get('http://localhost:5632/feedback/'); // Replace with your API endpoint
+                const response = await axios.get('/feedback/', {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
                 const unacknowledged = response.data.filter(feedback => !feedback.acknowledged);
                 const acknowledged = response.data.filter(feedback => feedback.acknowledged);
                 setFeedbacks({ unacknowledged, acknowledged });
@@ -36,8 +40,12 @@ const Feedbacks = () => {
     const handleAcknowledge = async () => {
         if (selectedFeedback) {
             try {
-                await axios.patch(`http://localhost:5632/feedback/acknowledge/${selectedFeedback._id}`, {
+                await axios.patch(`/feedback/acknowledge/${selectedFeedback._id}`, {
                     acknowledged: true
+                }, {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem('token')}`
+                    }
                 });
                 setFeedbacks(prevState => ({
                     unacknowledged: prevState.unacknowledged.filter(fb => fb._id !== selectedFeedback._id),

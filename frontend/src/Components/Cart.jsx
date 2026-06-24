@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card, Button, Image } from 'react-bootstrap';
 import './cssfiles/cartPage.css';
-import axios from 'axios';
+import axios from '../api';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,7 +14,7 @@ const Cart = () => {
             const token = localStorage.getItem('token');
             const role = localStorage.getItem('role');
             const userId = localStorage.getItem('userId');
-            const response = await axios.post('http://localhost:5632/cart', { userId: userId }, {
+            const response = await axios.post('/cart', { userId: userId }, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role,
@@ -37,7 +37,7 @@ const Cart = () => {
             const token = localStorage.getItem('token');
             const role = localStorage.getItem('role');
             const userId = localStorage.getItem('userId');
-            await axios.post(`http://localhost:5632/cart/increment/${id}`, { userId: userId }, {
+            await axios.post(`/cart/increment/${id}`, { userId: userId }, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role,
@@ -54,7 +54,7 @@ const Cart = () => {
             const token = localStorage.getItem('token');
             const role = localStorage.getItem('role');
             const userId = localStorage.getItem('userId');
-            await axios.post(`http://localhost:5632/cart/decrement/${id}`, { userId: userId }, {
+            await axios.post(`/cart/decrement/${id}`, { userId: userId }, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role,
@@ -71,7 +71,7 @@ const Cart = () => {
             const token = localStorage.getItem('token');
             const role = localStorage.getItem('role');
             const userId = localStorage.getItem('userId');
-            await axios.post(`http://localhost:5632/cart/delete/${id}`, { userId: userId }, {
+            await axios.post(`/cart/delete/${id}`, { userId: userId }, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role,

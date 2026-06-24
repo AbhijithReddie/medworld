@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Form, FormControl, Button, Col, Row, Card, InputGroup, ListGroup, Modal } from 'react-bootstrap';
-import axios from 'axios';
+import axios from '../api';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -39,7 +39,7 @@ const ManageExistingStock = () => {
     const fetchProducts = async () => {
         console.log("Fetching all products...");
         try {
-            const response = await axios.post('http://localhost:5632/home', {}, {
+            const response = await axios.post('/home', {}, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                     Role: `${localStorage.getItem('role')}`
@@ -66,7 +66,7 @@ const ManageExistingStock = () => {
     const getProd = async (pid) => {
         try {
             console.log("Fetching product details...");
-            const response = await axios.post(`http://localhost:5632/admin/product/${pid}`, {}, {
+            const response = await axios.post(`/admin/product/${pid}`, {}, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                     Role: `${localStorage.getItem('role')}`
@@ -131,7 +131,7 @@ const ManageExistingStock = () => {
         };
 
         try {
-            const response = await axios.post(`http://localhost:5632/admin/productEdit/${selectedProduct.productId}`, 
+            const response = await axios.post(`/admin/productEdit/${selectedProduct.productId}`, 
                 {updatedProduct:updatedProduct},
                 {
                 headers: {
@@ -152,7 +152,7 @@ const ManageExistingStock = () => {
 
     const confirmRemove = async () => {
         try {
-            await axios.post(`http://localhost:5632/admin/delete/${selectedProduct.productId}`, {
+            await axios.post(`/admin/delete/${selectedProduct.productId}`, {}, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                     Role: `${localStorage.getItem('role')}`

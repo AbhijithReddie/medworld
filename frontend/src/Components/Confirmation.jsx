@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card ,Button} from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import axios from '../api';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 const Confirmation = () => {
@@ -18,7 +18,7 @@ const Confirmation = () => {
             const token = localStorage.getItem("token");
             const role = localStorage.getItem("role");
             const userId = localStorage.getItem("userId");
-            const response = await axios.post(`http://localhost:5632/cart/`,{userId:userId}, {
+            const response = await axios.post(`/cart/`,{userId:userId}, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Role: role
