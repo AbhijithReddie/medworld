@@ -31,7 +31,7 @@ exports.saveUser = async (req, res) => {
 
         const token = jwt.sign(
             { id: newUser._id, email: newUser.email, role: 'user' },
-            'medworld',
+            process.env.secretKey,
             { expiresIn: '1h' }
         );
 

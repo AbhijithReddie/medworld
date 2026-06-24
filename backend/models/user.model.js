@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const {cartModel}=require("./cart.model")
 const {orderSchema}=require("./order.model")
 const userSchema = mongoose.Schema({
     email:{

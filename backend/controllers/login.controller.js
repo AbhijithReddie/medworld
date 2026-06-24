@@ -6,29 +6,37 @@ const nodemailer = require('nodemailer');
 
 exports.checkUser = async (req, res) => {
     const { email, password, username } = req.body;
-    console.log(email, password, typeof username);
     if (!email || !password)
-        res.json({ message: "Email or Password cannot be empty" });
-    else {
-        try {
-            let login;
-            if (!email) {
-                login = await loginModel.findOne({ username: { $eq: username } });
-            } else if (username === '') {
-                login = await loginModel.findOne({ email: { $eq: email } });
-            }
-            const originalPass = await bcrypt.compare(password, login.password);
-            if (!originalPass) res.json({ message: "Login Unsuccessful" });
-            else {
-                const user = await userModel.findOne({ $or: [{ email: { $eq: email } }, { username: { $eq: username } }] });
-                console.log(user);
-                const token = await jwt.sign(user.toString(), process.env.secretkey);
-                res.status(200).json({ message: "Login Successful", token: token, role: user.role, user: user });
-            }
-        } catch (err) {
-            console.log(err);
-            res.json({ message: "ERROR!!!" });
+        return res.status(400).json({ message: "Email or Password cannot be empty" });
+    try {
+        let login;
+        if (username) {
+            login = await loginModel.findOne({ username: { $eq: username } });
+        } else {
+            login = await loginModel.findOne({ email: { $eq: email } });
         }
+        if (!login) {
+            return res.status(404).json({ message: "Login Unsuccessful" });
+        }
+        const originalPass = await bcrypt.compare(password, login.password);
+        if (!originalPass) return res.status(401).json({ message: "Login Unsuccessful" });
+
+        const user = await userModel.findOne({ $or: [{ email: { $eq: email } }, { username: { $eq: username } }] });
+        if (!user) return res.status(404).json({ message: "Login Unsuccessful" });
+
+        // Sign a proper JSON payload (not user.toString(), which previously produced
+        // the literal string "[object Object]" and made the token undecodable), using
+        // the correctly-cased secretKey env var (was process.env.secretkey, which is
+        // always undefined and made jwt.sign throw on every login attempt).
+        const token = jwt.sign(
+            { id: user._id, email: user.email, username: user.username, role: user.role },
+            process.env.secretKey,
+            { expiresIn: '1h' }
+        );
+        return res.status(200).json({ message: "Login Successful", token: token, role: user.role, user: user });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({ message: "ERROR!!!" });
     }
 };
 
@@ -49,8 +57,8 @@ exports.forgotPassword = async (req, res) => {
             port: 587,
             secure: false,
             auth: {
-                user: 'medworlddummy@gmail.com',
-                pass: 'xdwu qpbl czrg hwrz' // Update with your password
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
             },
             tls: {
                 rejectUnauthorized: false
@@ -58,7 +66,7 @@ exports.forgotPassword = async (req, res) => {
         });
 
         const mailOptions = {
-            from: 'medworlddummy@gmail.com',
+            from: process.env.EMAIL_USER,
             to: email,
             subject: 'Request Regarding Reset Password',
             html: `<b>Hello, this is your verification OTP: ${otp}. Please do not share it.</b>`,

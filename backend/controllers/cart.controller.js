@@ -8,7 +8,7 @@ exports.addToCart = async (req, res) => {
     const productId = req.params.id;
     const userId = req.body.userId;
     let quant=Number(req.body.quantity);
-    if(quant==0)quant=quant+1;
+    if(!quant || quant<=0) quant=1;
     console.log("Received request to add to cart");
     console.log("Product ID:", productId);
     console.log("User ID:", userId);
@@ -79,7 +79,9 @@ exports.showCart = async (req, res) => {
     const userId = req.body.userId;
     try {
         const cartItems = await cartModel.findOne({userId:userId});
-        // console.log(cartItems.items)
+        if (!cartItems) {
+            return res.status(200).json([]);
+        }
         return res.status(200).json(cartItems.items);
     }
     catch (error) {
@@ -101,7 +103,7 @@ exports.deleteCartItem = async (req, res) => {
         else{
           console.log('hello else')
             const idx=cart.items.findIndex(citem=>citem.cartItemID==cartItemId)
-            if(idx==-1) res.status(404).json({message:"Item not fount in cart"})
+            if(idx==-1) return res.status(404).json({message:"Item not found in cart"})
             else{
               console.log('hello else 2')
                 cart.items.splice(idx,1);
@@ -121,8 +123,11 @@ exports.incrementItem=async (req,res)=>{
     const pid=req.params.productId
     console.log(userId,pid);
     try{
-        const cart=await cartModel.findOne({userId:userId}); 
-        const prod=await cart.items.findIndex((p)=>p.cartItemID===pid)
+        const cart=await cartModel.findOne({userId:userId});
+        if(!cart){
+            return res.status(404).json({message:"Cart not found"})
+        }
+        const prod=cart.items.findIndex((p)=>p.cartItemID===pid)
         if(prod==-1){
             return res.status(404).json({message:"Product Not Found in Cart"})
         }
@@ -132,12 +137,13 @@ exports.incrementItem=async (req,res)=>{
         
         cart.items[prod].quantity+=1;
         if(cart.items[prod].quantity>prodDet.quantity){
+            cart.items[prod].quantity-=1;
             return res.json({message:"Cannot add product,Out Of Stock" ,status:false})
         }
         cart.items[prod].pricePerUnit=perProdPrice;
         cart.items[prod].price=(cart.items[prod].quantity)*perProdPrice;
         await cart.save();
-        return res.json({messsage:"quantity increased"})
+        return res.json({message:"quantity increased"})
     }
     catch(err){
       console.log(err);
@@ -150,7 +156,10 @@ exports.decrementItem=async (req,res)=>{
     const pid=req.params.productId
     try{
         const cart=await cartModel.findOne({userId:userId});
-        const prod=await cart.items.findIndex((p)=>p.cartItemID===pid)
+        if(!cart){
+            return res.status(404).json({message:"Cart not found"})
+        }
+        const prod=cart.items.findIndex((p)=>p.cartItemID===pid)
         if(prod==-1){
             return res.status(404).json({message:"Product Not Found in Cart"})
         }
@@ -163,7 +172,7 @@ exports.decrementItem=async (req,res)=>{
         }
         cart.items[prod].price=(cart.items[prod].quantity)*perProdPrice;
         await cart.save();
-        return res.json({messsage:"quantity decreased"})
+        return res.json({message:"quantity decreased"})
     }
     catch(err){
         res.json({message:"Error in removing new Product"})

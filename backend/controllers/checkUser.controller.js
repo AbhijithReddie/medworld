@@ -14,7 +14,7 @@ exports.checkingUserName = async (req,res)=>{
 exports.checkingPassword = async (req,res)=>{
     const password=req.params.password;
     if(!password.match(/^(?=.*[a-z].*[a-z])(?=.*\d)(?=.*[A-Z].*[A-Z])(?=.*[@#$%^&+=!]).{8,}$/)){
-        return res.json({message:"Password should be 8 charcters atleast and contain minimum 2 small letters,2 capital letters,1 digit and 1 spcial character",status:false})
+        return res.json({message:"Password should be at least 8 characters and contain a minimum of 2 lowercase letters, 2 uppercase letters, 1 digit, and 1 special character",status:false})
     }
     return res.json({message:"Valid Password",status:true})
 }

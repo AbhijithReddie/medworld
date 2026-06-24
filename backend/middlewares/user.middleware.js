@@ -3,9 +3,10 @@ const jwt=require('jsonwebtoken')
 
 exports.authenticateUser=(req,res,next)=>{
     try{
-        const token=req.header('authorization').split(' ')[1]
-        if(token===undefined){
-            return res.status(498).json({access:false,mesage:"Invalid token"})
+        const authHeader = req.header('authorization');
+        const token = authHeader && authHeader.split(' ')[1];
+        if(!token){
+            return res.status(498).json({access:false,message:"Invalid token"})
         }
         jwt.verify(token,process.env.secretKey,(err,data)=>{
             if(err) return res.status(401).json({message:"Unauthorized Token"})

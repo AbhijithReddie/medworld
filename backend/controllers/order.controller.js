@@ -84,11 +84,11 @@ exports.placeOrder=async (req,res)=>{
         const modeOfPayment=req.body.modeOfPayment;
         const address=req.body.address;
         const sprod=await productModel.findById(productId);
-        console.log(sprod);
-        const {productName,price,imageUrl}=sprod;
         if (!sprod) {
             return res.status(404).json({ message: "Product not found" });
         }
+        console.log(sprod);
+        const {productName,price,imageUrl}=sprod;
         console.log(sprod.productName)
         const order=await orderModel.create({
             userId:userId,

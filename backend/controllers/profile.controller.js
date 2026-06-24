@@ -20,10 +20,9 @@ exports.getProfileData=async(req,res)=>{
 exports.addProfileData=async (req,res)=>{
     const pdata=req.body.profileData;
     const id=req.body.userId;
-    console.log(pdata);
     try{
-        const {fullName,email,phoneNumber,gender,address,medicalCondition,specificCondition,otherCondition}=pdata;
-        console.log("Medical Conition is ",medicalCondition);
+        const {fullName,email,phoneNumber,gender,address,medicalCondition,specificConditions,otherCondition}=pdata;
+        const conditions = Array.isArray(specificConditions) ? specificConditions : [];
         const prof=await profileModel.findOne({userId:id});
         if(!prof){
             const pmodel=await profileModel.create({
@@ -34,14 +33,10 @@ exports.addProfileData=async (req,res)=>{
                 gender:gender,
                 address:address,
                 medicalCondition:medicalCondition,
-                specificCondition:[],
+                specificConditions:conditions,
                 otherCondition:otherCondition
             })
-            for(let i=0;i<specificCondition.length;i++){
-                pmodel.specificCondition.push(specificCondition[i]);
-            }
-            await pmodel.save();
-            return res.status(200).json({pmodel});
+            return res.status(200).json(pmodel);
         }
         const pupdate=await profileModel.findOneAndUpdate({userId:id},
             {$set:{
@@ -51,19 +46,17 @@ exports.addProfileData=async (req,res)=>{
                 gender:gender,
                 address:address,
                 medicalCondition:medicalCondition,
+                specificConditions:conditions,
                 otherCondition:otherCondition
-            }}
+            }},
+            {new:true}
         ).exec();
-        pupdate.specificCondition=[];
-        for(let i=0;i<specificCondition.length;i++){
-            pupdate.specificCondition.push(specificCondition[i]);
-        }
-        await pupdate.save();
-        console.log("_-----------------------");
-        console.log("Updated: ",pupdate);
         return res.status(200).json(pupdate);
     }
-    catch(e){return res.json({message:'Error in adding Profile'})}
+    catch(e){
+        console.log(e);
+        return res.status(500).json({message:'Error in adding Profile'})
+    }
 }
 
 exports.editProfile=async (req,res)=>{

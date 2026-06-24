@@ -31,7 +31,7 @@ const productSchema = mongoose.Schema({
     },
     checkAvailable:{
         type:String,
-        default:"Availble"
+        default:"Available"
     },
     category:{
         type:String

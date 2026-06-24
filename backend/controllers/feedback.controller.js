@@ -12,15 +12,15 @@ const addFeedback = async (req, res) => {
             port: 587,
             secure: false,
             auth: {
-                user: 'medworlddummy@gmail.com',
-                pass: 'xdwu qpbl czrg hwrz' // Update with your password
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
             },
             tls: {
                 rejectUnauthorized: false
             }
         });
         const mailOptions = {
-            from: 'medworlddummy@gmail.com',
+            from: process.env.EMAIL_USER,
             to: email,
             subject: 'Complaint Received - Thank You for Your Submission',
             html: `
@@ -75,8 +75,8 @@ const acknowledgeFeedback = async (req, res) => {
             port: 587,
             secure: false,
             auth: {
-                user: 'medworlddummy@gmail.com',
-                pass: 'xdwu qpbl czrg hwrz' // Update with your password
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
             },
             tls: {
                 rejectUnauthorized: false
@@ -84,7 +84,7 @@ const acknowledgeFeedback = async (req, res) => {
         });
 
         const mailOptions = {
-            from: 'medworlddummy@gmail.com',
+            from: process.env.EMAIL_USER,
             to: email,
             subject: 'Update on Your Complaint',
             html: `

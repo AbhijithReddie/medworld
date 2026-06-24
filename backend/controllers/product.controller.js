@@ -43,7 +43,7 @@ exports.productEditSave=async (req,res)=>{
             description:description,
             quantity:quantity,
             category:category
-        });
+        },{new:true});
         if(!prod) res.json({"message":"Product not found"})
         else res.status(200).json(prod)
     }catch(err){
@@ -65,9 +65,7 @@ exports.productSave=async (req,res)=>{
             prescriptionRequired:req.body.prescriptionRequired,
             category:req.body.category
         });
-        await productModel.save();
-        console.log(prod);
-        res.status(200).json("Hello ",prod)
+        res.status(201).json(prod)
     }catch(err){
         res.json({"message":"Error in adding the product!!"})
     }
