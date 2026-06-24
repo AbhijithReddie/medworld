@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Builds
+frontend/build/
+
+# Environment files (each app keeps its own .env.example as a template)
+backend/.env
+
+# OS / editor
+.DS_Store
+*.log
